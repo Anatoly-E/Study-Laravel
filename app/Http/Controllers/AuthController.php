@@ -10,13 +10,13 @@ use Illuminate\Support\Facades\Cache;
 
 class AuthController extends Controller
 {
-    // форма логина
+    // Форма логина
     public function loginForm()
     {
         return view('auth.login');
     }
 
-    // обработка логина
+    // Обработка логина
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -34,13 +34,13 @@ class AuthController extends Controller
         ]);
     }
 
-    // форма регистрации
+    // Форма регистрации
     public function registerForm()
     {
         return view('auth.register');
     }
 
-    // обработка регистрации
+    // Обработка регистрации
     public function register(Request $request)
     {
         $request->validate([
@@ -74,7 +74,7 @@ class AuthController extends Controller
         return view('dashboard', compact('user'));
     }
 
-    // выход
+    // Выход
     public function logout(Request $request)
     {
         Auth::logout();

@@ -22,6 +22,12 @@
                 <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
                     @auth
                         <li class="nav-item"> 
+                            <a class="nav-link" href="{{ route('posts.create') }}">Создать статью</a>
+                        </li> 
+                        <li class="nav-item"> 
+                            <a class="nav-link" href="{{ route('posts.index') }}">Все статьи</a>
+                        </li> 
+                        <li class="nav-item"> 
                             <a class="nav-link" href="{{ route('dashboard') }}">Профиль</a>
                         </li> 
                         <form method="POST" action="{{ route('logout') }}" class="d-inline">
@@ -29,6 +35,9 @@
                             <button type="submit" class="btn btn-link nav-link">Выйти</button>
                         </form>
                     @else
+                        <li class="nav-item"> 
+                            <a class="nav-link" href="{{ route('posts.index') }}">Все статьи</a>
+                        </li> 
                         <li class="nav-item"> 
                             <a class="nav-link" href="{{ route('login') }}">Вход</a>
                         </li> 
@@ -40,20 +49,6 @@
             </div> 
         </div> 
     </nav>
-
-
-    <div class="container">
-        <!-- @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        
-        @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif -->
-
-        @yield('content')
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
